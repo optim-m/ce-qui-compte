@@ -1,7 +1,7 @@
 // captures de la version web comme depuis l'icône, avec les marges d'un iPhone à îlot : node tools/ecran.js dossier état[~onglet[~js]] …
 // état « neuf » : écran de départ ; NAV=1 : dans Safari plutôt que depuis l'icône ; W, H, T (haut), B (bas)
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
-const D = path.join(__dirname, '../docs'), TYPES = { html: 'text/html', js: 'text/javascript', json: 'application/json', png: 'image/png', webmanifest: 'application/manifest+json' };
+const D = path.join(__dirname, '..'), TYPES = { html: 'text/html', js: 'text/javascript', json: 'application/json', png: 'image/png', webmanifest: 'application/manifest+json' };
 const serveur = () => new Promise(r => { const s = http.createServer((q, a) => { let f = decodeURIComponent(q.url.split('?')[0]); if (!f.startsWith('/ce-qui-compte/')) { a.writeHead(404); return a.end(); } f = path.join(D, f.slice(15) || 'index.html'); if (!f.startsWith(D) || !fs.existsSync(f)) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'text/plain', 'cache-control': 'max-age=600' }); a.end(fs.readFileSync(f)); }).listen(0, () => r({ s, url: `http://localhost:${s.address().port}/ce-qui-compte/` })); });
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1';
 module.exports = { serveur, IPHONE };

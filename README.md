@@ -30,15 +30,14 @@ Aucune dépendance pour le jeu : du JavaScript simple, assemblé en une seule pa
 | Dossier | Contenu |
 |---|---|
 | `src/` | le jeu : moteur (`core`, `act1` à `act5`), décor, son, interface, sauvegarde |
-| `web/` | icônes, manifeste et mode hors connexion du site |
-| `docs/` | le site publié par GitHub Pages, produit par `npm run build` |
+| racine | le site publié par GitHub Pages : `index.html` (produit par `npm run build`), icônes, manifeste, mode hors connexion |
 | `tools/` | assemblage, simulations et tests |
 | `build/` | états de partie pour les tests, polices réduites |
 
 ```sh
 npm install                        # Playwright, pour les tests seulement
 npx playwright install chromium    # le navigateur des tests
-npm run build                      # assemble docs/ (site) et dist/ (page seule)
+npm run build                      # assemble index.html (site) et dist/ (page seule)
 npm test                           # moteur, version web, gestes, sauvegarde, reprises
 npm run partie                     # un robot joue une partie complète, sans écran
 ```

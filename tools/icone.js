@@ -21,10 +21,10 @@ const cloture = src.slice(src.indexOf('  function fence('), src.indexOf('  // --
         c.restore(); c.restore();`);
       f(c, TAU, w, h, marge); return cv.toDataURL('image/png');
     }, [dessin, cloture, w, h, marge]);
-    fs.writeFileSync(path.join(__dirname, '../web', nom), Buffer.from(url.split(',')[1], 'base64'));
+    fs.writeFileSync(path.join(__dirname, '..', nom), Buffer.from(url.split(',')[1], 'base64'));
   }
   // écran de démarrage : la couleur du premier écran, pour éviter un éclair blanc
-  fs.mkdirSync(path.join(__dirname, '../web/demarrage'), { recursive: true });
-  for (const [w, h, d] of require('./build.js').ECRANS) { const url = await p.evaluate(([w, h]) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.fillStyle = '#0b1417'; c.fillRect(0, 0, w, h); return cv.toDataURL('image/png'); }, [w * d, h * d]); fs.writeFileSync(path.join(__dirname, '../web/demarrage', `${w * d}x${h * d}.png`), Buffer.from(url.split(',')[1], 'base64')); }
+  fs.mkdirSync(path.join(__dirname, '../demarrage'), { recursive: true });
+  for (const [w, h, d] of require('./build.js').ECRANS) { const url = await p.evaluate(([w, h]) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.fillStyle = '#0b1417'; c.fillRect(0, 0, w, h); return cv.toDataURL('image/png'); }, [w * d, h * d]); fs.writeFileSync(path.join(__dirname, '../demarrage', `${w * d}x${h * d}.png`), Buffer.from(url.split(',')[1], 'base64')); }
   await b.close();
 })();

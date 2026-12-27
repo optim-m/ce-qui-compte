@@ -1,6 +1,6 @@
 // version web : icône et plein écran, hors connexion, numéro de version, codes de partie
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { serveur, IPHONE } = require('./ecran.js');
-const st = JSON.parse(fs.readFileSync(__dirname + '/../build/etats.json')), D = path.join(__dirname, '../docs'), only = process.argv[2];
+const st = JSON.parse(fs.readFileSync(__dirname + '/../build/etats.json')), D = path.join(__dirname, '..'), only = process.argv[2];
 (async () => {
   const { s, url } = await serveur(), b = await chromium.launch(); let ok = 0, ko = 0; const L = [];
   const tel = async ({ icone = true, etat = null, colle = null, ua = IPHONE, presse = true } = {}) => {

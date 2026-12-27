@@ -1,4 +1,4 @@
-// assemble le jeu en une seule page : dist/ (page seule, pour claude.ai) et docs/ (site web, avec icône et hors connexion)
+// assemble le jeu en une seule page : index.html à la racine (site web, avec icône et hors connexion) et dist/ (page seule, pour claude.ai)
 const fs = require('fs'), path = require('path'), ici = (...p) => path.join(__dirname, '..', ...p), R = f => fs.readFileSync(ici('src', f), 'utf8');
 const MODULES = ['num', 'core', 'act1', 'act2', 'act3', 'act4', 'act5', 'audio', 'scene', 'save', 'ui', 'ui1', 'ui2', 'ui3', 'ui4', 'main'];
 const V = new Function(R('version.js') + ';return VERSION;')();
@@ -42,10 +42,9 @@ ${js}
 </html>
 `;
 }
-const ecrire = (d, html) => { fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), html); console.log(path.relative(ici(), d) + '/index.html', (html.length / 1024).toFixed(0) + ' Ko', 'version ' + V.n); };
+const ecrire = (d, html) => { fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), html); console.log(path.join(path.relative(ici(), d), 'index.html'), (html.length / 1024).toFixed(0) + ' Ko', 'version ' + V.n); };
 ecrire(process.env.OUT || ici('dist'), page(false));
 if (!process.env.OUT) {
-  const D = ici('docs'); ecrire(D, page(true));
-  fs.cpSync(ici('web'), D, { recursive: true }); fs.writeFileSync(path.join(D, 'version.json'), JSON.stringify(V) + '\n'); fs.writeFileSync(path.join(D, '.nojekyll'), '');
+  ecrire(ici(), page(true)); fs.writeFileSync(ici('version.json'), JSON.stringify(V) + '\n');
 }
 module.exports = { ECRANS };
