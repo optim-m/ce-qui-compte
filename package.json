@@ -1,0 +1,15 @@
+{
+  "name": "ce-qui-compte",
+  "version": "1.1.0",
+  "description": "Jeu incrémental en français pour iPhone",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.js",
+    "icones": "node tools/icone.js && node tools/build.js",
+    "test": "node tools/build.js && node tools/correctifs.js && node tools/web.js && node tools/gestes.js && node tools/nuage.js && node tools/reprise.js",
+    "partie": "node tools/partie.js 1"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

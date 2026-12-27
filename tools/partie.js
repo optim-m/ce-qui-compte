@@ -1,0 +1,17 @@
+// partie complète, actes I à III, puis états pour les essais : node tools/partie.js [graine] [dump]
+const { load, bot1, bot2, bot3, bot4 } = require('./bots.js'); const fs = require('fs');
+const seed = +(process.argv[2] || 1), D = process.argv[3] === 'dump'; const x = load(seed), { G, A1, A2, A3, Num } = x; const st = {}; const take = (k, c) => { if (D && c && !st[k]) st[k] = G.encode(G.S); };
+G.start(); const say = m => console.log((G.S.t / 60).toFixed(1).padStart(6), 'min', m);
+bot1(x, seed % 2 ? 'my' : 'opt', false, S => { const a = S.a1; take('1a', a.total >= 12); take('1b', S.got.dogs && a.dogs >= 2); take('1c', S.got.pens && S.vis.length >= 2); take('1d', S.got.sup && a.night === 2 && a.tier); take('1e', a.phase === 'dawn' && a.kmax); take('1f', G.has('metro') && a.night >= 5 && a.clock > 100); take('1g', G.has('camions') && a.clock > 200); take('1h', a.dream); take('1i', G.has('cadence') && !G.has('metro') && a.clock > 100); take('1z', S.vis.includes('passer')); });
+say('fin acte 1, ' + Num.short(G.S.a1.total) + ', nuit ' + G.S.a1.night + ' goto ' + G.S.goto); G.toAct(2);
+take('2i', true);
+bot2(x, false, 1, S => { const a = S.a2; take('2a', !a.intro); take('2b', G.has('metier') && a.order.length === 1); for (const w of ['boulanger', 'infirmiere', 'loup', 'astronaute', 'horloger']) take('2w_' + w, a.open && A2.cur() && A2.cur().id === w && (a.hist.length > 2 || a.hold > 3 || w === 'horloger')); take('2c', a.prog.length >= 3); take('2d', a.order.length >= 20); });
+say('fin acte 2, ' + Num.short(G.S.a2.P)); take('2l', true); { let n = 0; while (G.S.a2.last < 2 && n++ < 9999) G.tick(0.1); take('2m', true); A2.lastTap(); n = 0; while (G.S.a2.last < 4 && n++ < 9999) G.tick(0.1); take('2z', true); } G.toAct(3);
+take('3i', true);
+bot3(x, false, seed % 2, S => { const a = S.a3, d = a.dive; take('3h', a.phase === 'human' && a.tapn > 3); take('3a', S.got.dive && a.phase === 'surface'); take('3b', a.dives >= 1 && a.phase === 'surface'); take('3c', d && d.k === 2); take('3d', d && d.alt); take('3e', d && d.ev); take('3f', d && d.k === 6); take('3g', d && d.h); take('3j', a.phase === 'surface' && a.scaph && a.veil); take('3k', a.phase === 'surface' && a.E > 60); take('3l', d && d.k >= 10); take('3y', a.phase === 'fond' && a.fs === 1); });
+say('fin acte 3, plongées ' + G.S.a3.dives + ' ' + G.S.a3.C); G.toAct(4); take('4i', true);
+bot4(x, S => { const a = S.a4; for (let i = 0; i < 5; i++) take('4h' + (i + 1), a.open && a.h === i); take('4o', a.phase === 'ord' && a.can === 1 && a.c[0] > 4); take('4p', a.phase === 'ord' && a.can === 2 && a.c[1] > 3); take('4q', a.phase === 'ord' && a.can === 3 && a.c[2] > 2); take('4r', S.vis.includes('tour')); take('4t', a.tower > 4); take('4u', S.vis.includes('carnoir')); take('4d', a.diag && a.diag.flip.some(Boolean)); take('4v', S.vis.includes('descendre')); });
+say('fin acte 4'); G.toAct(5); take('5i', true);
+{ const { A5 } = x, a = G.S.a5; let n = 0; while (n++ < 60000 && a.phase !== 'ready') { G.tick(0.1); if (a.phase === 'down') { if (a.ask) { take('5a' + a.ask, true); A5.answer(a.ask === 'exp' ? 1000 : 1e9); } else if (n % 40 === 0) { A5.stepDown(); take('5m', a.step === 6); } } take('5f', a.phase === 'fall'); take('5z', a.phase === 'zero' && a.gone); if (a.phase === 'zero' && a.z > 5) A5.touchCounter(); } take('5r', true); }
+say('fin');
+if (D) fs.writeFileSync(__dirname + '/../build/etats.json', JSON.stringify(st)); console.log(Object.keys(st).join(' '));
